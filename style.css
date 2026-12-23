@@ -1,68 +1,153 @@
 :root {
-  --page: #dfe5e2;
-  --body: #f7f9f8;
-  --key: #ffffff;
-  --text: #17302b;
-  --screen: #c5d8c4;
-  --screen-text: #12261c;
-  --op: #1f6f5c;
-  --equals: #f2b134;
+    --page: #dfe5e2;
+    --body: #f7f9f8;
+    --key: #ffffff;
+    --text: #17302b;
+    --screen: #c5d8c4;
+    --screen-text: #12261c;
+    --op: #1f6f5c;
+    --equals: #f2b134;
 }
+
 body.dark {
-  --page: #0f1a18;
-  --body: #1a2a26;
-  --key: #263b35;
-  --text: #eef5f2;
-  --screen: #a9c4a8;
-  --op: #3b8f79;
+    --page: #0f1a18;
+    --body: #1a2a26;
+    --key: #263b35;
+    --text: #eef5f2;
+    --screen: #a9c4a8;
+    --op: #3b8f79;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: var(--page);
-  color: var(--text);
-  font-family: "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--page);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, sans-serif;
 }
+
 .calc {
-  width: min(100%, 360px);
-  padding: 20px;
-  border-radius: 28px;
-  background: var(--body);
-  box-shadow: 0 20px 50px #0003;
+    width: min(100%, 360px);
+    padding: 20px;
+    border-radius: 28px;
+    background: var(--body);
+    box-shadow: 0 20px 50px #0003;
 }
-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-h1 { font-size: 1.1rem; }
-h2 { font-size: .9rem; margin: 18px 0 8px; }
-button { font: inherit; color: inherit; border: 0; cursor: pointer; }
-button:focus-visible { outline: 3px solid var(--equals); outline-offset: 2px; }
-#theme { background: none; font-size: .85rem; text-decoration: underline; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+h1 {
+    font-size: 1.1rem;
+}
+
+h2 {
+    font-size: .9rem;
+    margin: 18px 0 8px;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--equals);
+    outline-offset: 2px;
+}
+
+#theme {
+    background: none;
+    font-size: .85rem;
+    text-decoration: underline;
+}
+
 .screen {
-  background: var(--screen);
-  color: var(--screen-text);
-  border-radius: 14px;
-  padding: 14px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 3px 8px #0003;
-  margin-bottom: 16px;
+    background: var(--screen);
+    color: var(--screen-text);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 3px 8px #0003;
+    margin-bottom: 16px;
 }
-#expression { min-height: 1.5em; overflow-wrap: anywhere; font-size: 1.1rem; }
-#result { display: block; font-size: 2.4rem; font-weight: 700; overflow-wrap: anywhere; }
-.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+#expression {
+    min-height: 1.5em;
+    overflow-wrap: anywhere;
+    font-size: 1.1rem;
+}
+
+#result {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
 .keys button {
-  height: 60px;
-  border-radius: 16px;
-  background: var(--key);
-  font-size: 1.4rem;
-  box-shadow: 0 4px 0 #0002;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--key);
+    font-size: 1.4rem;
+    box-shadow: 0 4px 0 #0002;
 }
-.keys button:active { transform: translateY(3px); box-shadow: 0 1px 0 #0002; }
-.keys .fn { font-size: 1.15rem; font-weight: 700; }
-.keys .op { background: var(--op); color: #fff; }
-.keys .equals { background: var(--equals); color: #2b1d00; }
-.keys .zero { grid-column: span 2; }
-#history { list-style: none; max-height: 110px; overflow-y: auto; text-align: right; }
-#history button { width: 100%; background: none; text-align: right; padding: 5px; }
+
+.keys button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #0002;
+}
+
+.keys .fn {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.keys .op {
+    background: var(--op);
+    color: #fff;
+}
+
+.keys .equals {
+    background: var(--equals);
+    color: #2b1d00;
+}
+
+.keys .zero {
+    grid-column: span 2;
+}
+
+#history {
+    list-style: none;
+    max-height: 110px;
+    overflow-y: auto;
+    text-align: right;
+}
+
+#history button {
+    width: 100%;
+    background: none;
+    text-align: right;
+    padding: 5px;
+}
