@@ -95,22 +95,64 @@ function equals() {
     const result = calculate(expression);
     if (!Number.isFinite(result)) return;
 
-    const item = document.createElement("li");
-    const button = document.createElement("button");
-    button.textContent = `${pretty(expression)} = ${result}`;
-    button.addEventListener("click", () => {
-        expression = String(result);
-        finished = true;
-        render();
-    });
-    item.appendChild(button);
-    historyEl.prepend(item);
+    savedHistory.unshift({ text: `${pretty(expression)} = ${result}`, result });
+    savedHistory = savedHistory.slice(0, 50); // آخر 50 عملية
+    saveHistory();
+    renderHistory();
 
     expressionEl.textContent = pretty(expression) + " =";
     resultEl.textContent = result;
     expression = String(result);
     finished = true;
 }
+
+// ---------- سجل العمليات المحفوظ ----------
+const STORAGE_KEY = "calculator-history";
+let savedHistory = [];
+try {
+    savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+} catch {
+    savedHistory = [];
+}
+
+const clearHistoryButton = document.createElement("button");
+clearHistoryButton.type = "button";
+clearHistoryButton.textContent = "مسح السجل";
+clearHistoryButton.style.cssText = "background:none;text-decoration:underline;margin-top:8px";
+historyEl.after(clearHistoryButton);
+
+clearHistoryButton.addEventListener("click", () => {
+    savedHistory = [];
+    saveHistory();
+    renderHistory();
+});
+
+function saveHistory() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedHistory));
+    } catch {
+        // لو التخزين مقفول، السجل يفضل لحد ما تقفل التطبيق
+    }
+}
+
+function renderHistory() {
+    historyEl.replaceChildren();
+    for (const entry of savedHistory) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.textContent = entry.text;
+        button.addEventListener("click", () => {
+            expression = String(entry.result);
+            finished = true;
+            render();
+        });
+        item.appendChild(button);
+        historyEl.appendChild(item);
+    }
+    clearHistoryButton.hidden = savedHistory.length === 0;
+}
+
+renderHistory();
 
 document.querySelector(".keys").addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -139,6 +181,7 @@ document.addEventListener("keydown", (event) => {
 document.getElementById("theme").addEventListener("click", () => {
     document.body.classList.toggle("dark");
 });
+
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js");
 }
