@@ -185,3 +185,18 @@ document.getElementById("theme").addEventListener("click", () => {
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js");
 }
+// ---------- زرار إظهار وإخفاء السجل ----------
+const historySection = document.querySelector(".history");
+historySection.hidden = true;
+
+const toggleHistoryButton = document.createElement("button");
+toggleHistoryButton.type = "button";
+toggleHistoryButton.textContent = "إظهار السجل";
+toggleHistoryButton.style.cssText =
+    "width:100%;margin-top:16px;padding:10px;border-radius:12px;background:var(--key)";
+historySection.before(toggleHistoryButton);
+
+toggleHistoryButton.addEventListener("click", () => {
+    historySection.hidden = !historySection.hidden;
+    toggleHistoryButton.textContent = historySection.hidden ? "إظهار السجل" : "إخفاء السجل";
+});
